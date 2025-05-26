@@ -30,6 +30,16 @@ export const metadata: Metadata = {
     "PeraYürüyüş ile tarşihde gezinin",
 };
 
+
+/**
+ * The root layout component of the app. It wraps the entire app in a {@link SessionProvider}
+ * and applies the fonts and base styles to the app.
+ *
+ * It also checks if the user is authenticated and redirects them to the login page if they are not.
+ *
+ * @param children - The children of the root layout.
+ * @returns The root layout component.
+ */
 const RootLayout = async ({ children }: { children: ReactNode }) => {
   const session = await auth();
 

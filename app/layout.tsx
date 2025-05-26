@@ -6,6 +6,7 @@ import { ReactNode } from "react";
 import { SessionProvider } from "next-auth/react";
 import { auth } from "@/auth";
 import { Toaster } from "sonner";
+import { redirect } from "next/navigation";
 
 const ibmPlexSans = localFont({
   src: [
@@ -31,6 +32,10 @@ export const metadata: Metadata = {
 
 const RootLayout = async ({ children }: { children: ReactNode }) => {
   const session = await auth();
+    
+  if (!session) {
+    redirect('/sign-in'); // Güvenlik için ek kontrol
+  }
 
   return (
     <html lang="en">
@@ -39,7 +44,6 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
           className={`${ibmPlexSans.className} ${bebasNeue.variable} antialiased`}
         >
           {children}
-
           <Toaster />
         </body>
       </SessionProvider>

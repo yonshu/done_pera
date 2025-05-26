@@ -1,9 +1,17 @@
 export interface Consular {
-  id: number;
+  id: string;
   title: string;  // Konsolosluğun adı
   rating: number; // konsolusluğun gidilme oranı
   description: string;  // Konsolosluk hakkında açıklama
   image: string;  // Konsolosluğun fotoğrafı
+  madeBy?: string;
+  architectural?: string;
+  yearOfProd?: string;
+  architecturalStyle?: string;
+  originalUse?: string;
+  todaysUse?: string;
+  imageUrl?: string;
+  detailed?: string;
 }
 
 export interface AuthCredentials {

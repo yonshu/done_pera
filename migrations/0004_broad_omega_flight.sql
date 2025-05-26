@@ -1,0 +1,1 @@
+ALTER TABLE "locations" ADD COLUMN "detailed" text NOT NULL;

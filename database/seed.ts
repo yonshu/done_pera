@@ -38,10 +38,11 @@ const seed = async () => {
   console.log("Seeding data...");
 
   try {
-    for (const book of consular) {
+    for (const loc of consular) {
+      const imageUrl = await uploadToImageKit(loc.image, `${loc.id}-${loc.title}`, "consulars");
       const location = {
-        ...book,
-        imageUrl: book.image, // assuming the image URL is stored in the `image` property
+        ...loc,
+        imageUrl: imageUrl || loc.image,
       };
       await db.insert(locations).values(location);
     }

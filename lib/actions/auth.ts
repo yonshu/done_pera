@@ -101,10 +101,11 @@ export const signUp = async (params: AuthCredentials) => {
         fullName,
       },
     });
+    console.log("API endpoint:", config.env.apiEndpoint);
     console.log("url", URL);
-    
 
     await signInWithCredentials({ email, password });
+    redirect("/"); // ⭐ Önemli: Bu satırdan sonraki kodlar çalışmaz
 
     return { success: true };
   } catch (error) {

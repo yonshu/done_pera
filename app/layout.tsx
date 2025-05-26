@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 
 const RootLayout = async ({ children }: { children: ReactNode }) => {
   const session = await auth();
-    
+
   if (!session) {
     redirect('/sign-in'); // Güvenlik için ek kontrol
   }

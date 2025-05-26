@@ -31,6 +31,13 @@ interface Props<T extends FieldValues> {
   type: "SIGN_IN" | "SIGN_UP";
 }
 
+/**
+ * A form for signing in or signing up to the app.
+ *
+ * @param {{ type: "SIGN_IN" | "SIGN_UP", schema: ZodType<T>, defaultValues: T, onSubmit: (data: T) => Promise<{ success: boolean; error?: string }> }} props
+ * @returns {JSX.Element}
+ */
+
 const AuthForm = <T extends FieldValues>({
   type,
   schema,
